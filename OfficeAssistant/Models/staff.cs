@@ -11,6 +11,6 @@ namespace OfficeAssistant.Models
         [Required]
         public string staffName { get; set; } = "";
         public string staffEmail { get; set; } = "";
-        public List<staffAvailability> staffAvailability { get; set; } = new();
+        public List<StaffAvailability> staffAvailability { get; set; } = new();
     }
 }

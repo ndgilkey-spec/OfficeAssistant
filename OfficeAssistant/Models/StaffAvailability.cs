@@ -10,8 +10,8 @@ namespace OfficeAssistant.Models
         public DayOfWeek Day { get; set; }
 
         //used to track working hours staff is working
-        public TimeSpan StartTime { get; set; }
-        public TimeSpan EndTime { get; set; }
+        public DateTime StartTime { get; set; }
+        public DateTime EndTime { get; set; }
 
     }
 }

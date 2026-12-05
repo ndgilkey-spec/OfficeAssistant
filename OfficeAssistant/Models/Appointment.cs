@@ -9,8 +9,8 @@ namespace OfficeAssistant.Models
         public int StaffId { get; set; }
         public int ClientId { get; set; }
         public DateTime AppointmentDate { get; set; }
-        public TimeSpan StartTime { get; set; }
-        public TimeSpan EndTime { get; set; }
+        public DateTime StartTime { get; set; }
+        public DateTime EndTime { get; set; }
         public string? Notes { get; set; }
         public string? Status { get; set; }
     }

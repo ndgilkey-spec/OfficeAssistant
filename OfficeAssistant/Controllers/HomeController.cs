@@ -31,7 +31,7 @@ namespace OfficeAssistant.Controllers
 
             ViewBag.Availability = context.StaffAvailability
                 .Include(a => a.Staff)
-                .Where(a => a.StartTime >= day && a.StartTime < nextDay)
+                .Where(a => a.Day == day.DayOfWeek)
                 .OrderBy(a => a.StartTime)
                 .ToList();
 

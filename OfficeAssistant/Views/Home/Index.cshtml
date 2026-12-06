@@ -58,7 +58,7 @@ else
 		@foreach (var appointment in Model)
 		{
 			<tr>
-				<td>@appointment.Client.ClientName</td>
+				<td>@appointment.Client.FirstName @appointment.Client.LastName</td>
 				<td>@appointment.Staff.StaffName</td>
 				<td>@appointment.AppointmentDate.ToString("D")</td>
 				<td>@appointment.StartTime.ToString("hh:mm tt")</td>

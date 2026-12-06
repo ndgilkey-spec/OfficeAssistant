@@ -58,6 +58,30 @@ namespace OfficeAssistant.Migrations
                     b.HasIndex("StaffId");
 
                     b.ToTable("Appointments");
+
+                    b.HasData(
+                        new
+                        {
+                            AppointmentId = 1,
+                            AppointmentDate = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ClientId = 1,
+                            EndTime = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Test appointment",
+                            StaffId = 1,
+                            StartTime = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Scheduled"
+                        },
+                        new
+                        {
+                            AppointmentId = 2,
+                            AppointmentDate = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ClientId = 2,
+                            EndTime = new DateTime(2026, 12, 11, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Follow-up meeting",
+                            StaffId = 2,
+                            StartTime = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Scheduled"
+                        });
                 });
 
             modelBuilder.Entity("OfficeAssistant.Models.Client", b =>
@@ -86,6 +110,24 @@ namespace OfficeAssistant.Migrations
                     b.HasKey("ClientId");
 
                     b.ToTable("Client");
+
+                    b.HasData(
+                        new
+                        {
+                            ClientId = 1,
+                            AppointmentId = 0,
+                            Email = "noahsmith@test.com",
+                            FirstName = "Noah",
+                            LastName = "Smith"
+                        },
+                        new
+                        {
+                            ClientId = 2,
+                            AppointmentId = 0,
+                            Email = "zjhansmith@test.com",
+                            FirstName = "Zjhan",
+                            LastName = "Smith"
+                        });
                 });
 
             modelBuilder.Entity("OfficeAssistant.Models.Staff", b =>
@@ -107,6 +149,20 @@ namespace OfficeAssistant.Migrations
                     b.HasKey("StaffId");
 
                     b.ToTable("Staff");
+
+                    b.HasData(
+                        new
+                        {
+                            StaffId = 1,
+                            StaffEmail = "",
+                            StaffName = "Kyle Smith"
+                        },
+                        new
+                        {
+                            StaffId = 2,
+                            StaffEmail = "",
+                            StaffName = "Kylie Smith"
+                        });
                 });
 
             modelBuilder.Entity("OfficeAssistant.Models.StaffAvailability", b =>
@@ -134,6 +190,24 @@ namespace OfficeAssistant.Migrations
                     b.HasIndex("StaffId");
 
                     b.ToTable("StaffAvailability");
+
+                    b.HasData(
+                        new
+                        {
+                            StaffAvailabilityId = 1,
+                            Day = 1,
+                            EndTime = new DateTime(2026, 12, 5, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            StaffId = 1,
+                            StartTime = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            StaffAvailabilityId = 2,
+                            Day = 1,
+                            EndTime = new DateTime(2026, 12, 5, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            StaffId = 2,
+                            StartTime = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("OfficeAssistant.Models.Appointment", b =>
@@ -157,11 +231,13 @@ namespace OfficeAssistant.Migrations
 
             modelBuilder.Entity("OfficeAssistant.Models.StaffAvailability", b =>
                 {
-                    b.HasOne("OfficeAssistant.Models.Staff", null)
+                    b.HasOne("OfficeAssistant.Models.Staff", "Staff")
                         .WithMany("StaffAvailability")
                         .HasForeignKey("StaffId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Staff");
                 });
 
             modelBuilder.Entity("OfficeAssistant.Models.Staff", b =>

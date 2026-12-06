@@ -5,12 +5,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace OfficeAssistant.Models
 {
-    public class staff
+    public class Staff
     {
-        public int staffId { get; set; }
+        public int StaffId { get; set; }
         [Required]
-        public string staffName { get; set; } = "";
-        public string staffEmail { get; set; } = "";
-        public List<StaffAvailability> staffAvailability { get; set; } = new();
+        public string StaffName { get; set; } = "";
+        public string StaffEmail { get; set; } = "";
+        public List<StaffAvailability> StaffAvailability { get; set; } = new();
     }
 }

@@ -23,14 +23,14 @@ namespace OfficeAssistant.Controllers
 
             //Gets all appointments
             var appointments = context.Appointments
-                .Include(a => a.ClientId)
-                .Include(a => a.StaffId)
+                .Include(a => a.Client)
+                .Include(a => a.Staff)
                 .Where(a => a.StartTime >= day && a.StartTime < nextDay)
                 .OrderBy(a => a.StartTime)
                 .ToList();
 
             ViewBag.Availability = context.StaffAvailability
-                .Include(a => a.StaffId)
+                .Include(a => a.Staff)
                 .Where(a => a.StartTime >= day && a.StartTime < nextDay)
                 .OrderBy(a => a.StartTime)
                 .ToList();

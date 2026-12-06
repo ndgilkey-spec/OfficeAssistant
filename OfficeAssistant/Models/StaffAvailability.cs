@@ -7,6 +7,7 @@ namespace OfficeAssistant.Models
     {
         public int StaffAvailabilityId { get; set; }
         public int StaffId { get; set; }
+        public Staff Staff { get; set; }
         public DayOfWeek Day { get; set; }
 
         //used to track working hours staff is working

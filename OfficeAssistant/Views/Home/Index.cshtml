@@ -1,8 +1,69 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
+	DateTime day = ViewBag.Date;
+    DateTime prev = ViewBag.LastDate;
+	DateTime next = ViewBag.NextDate;
+	List<StaffAvailability> staffAvailability = ViewBag.StaffAvailability;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Appointments for @day.ToString("D")</h1>
+
+<p>
+    <a asp-action="Index" asp-route-date="@prev.ToString("yyyy-MM-dd")">Previous Day</a>
+    <a asp-action="Index" asp-route-date="@day.ToString("yyyy-MM-dd")">Today</a>
+    <a asp-action="Index" asp-route-date="@next.ToString("yyyy-MM-dd")">Next Day</a>
+</p>
+
+<h2>Staff Availability</h2>
+@if (staffAvailability != null && staffAvailability.Count > 0)
+{
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Staff</th>
+				<th>Day</th>
+				<th>Start Time</th>
+				<th>End Time</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var availability in staffAvailability)
+			{
+				<tr>
+					<td>@availability.Staff.StaffName</td>
+					<td>@availability.Day</td>
+					<td>@availability.StartTime.ToString("hh:mm tt")</td>
+					<td>@availability.EndTime.ToString("hh:mm tt")</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+else
+{
+	<p>No staff availability found for this day.</p>
+}
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>Client</th>
+			<th>Staff</th>
+			<th>Date</th>
+			<th>Start Time</th>
+			<th>End Time</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var appointment in Model)
+		{
+			<tr>
+				<td>@appointment.Client.ClientName</td>
+				<td>@appointment.Staff.StaffName</td>
+				<td>@appointment.AppointmentDate.ToString("D")</td>
+				<td>@appointment.StartTime.ToString("hh:mm tt")</td>
+				<td>@appointment.EndTime.ToString("hh:mm tt")</td>
+			</tr>
+		}
+	</tbody>
+</table>

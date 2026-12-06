@@ -7,7 +7,9 @@ namespace OfficeAssistant.Models
     {
         public int AppointmentId { get; set; }
         public int StaffId { get; set; }
+        public Staff Staff { get; set; }
         public int ClientId { get; set; }
+        public Client Client { get; set; }
         public DateTime AppointmentDate { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }

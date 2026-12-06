@@ -10,7 +10,7 @@ namespace OfficeAssistant.Models
         public OfficeContext(DbContextOptions<OfficeContext> options) : base(options)
         {
         }
-        public DbSet<staff> Staff { get; set; }
+        public DbSet<Staff> Staff { get; set; }
         public DbSet<StaffAvailability> StaffAvailability { get; set; }
         public DbSet<Appointment> Appointments { get; set; }
     }
